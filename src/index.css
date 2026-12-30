@@ -1,0 +1,488 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lavender-light: #EAD6FF;
+  --color-lavender: #E4C0F9;
+  --color-pita-purple: #8D67B1;
+  --color-pita-purple-dark: #745097;
+  --color-soft-lime: #B7D38A;
+  --color-sage-light: #C2D8B6;
+  --color-sage: #5D8B68;
+  --color-sage-dark: #486E51;
+
+  --color-surface: #FFFFFF;
+  --color-cream: #FAF9F7;
+  --color-cream-dark: #F3F1ED;
+  --color-ink: #292A29;
+  --color-ink-secondary: #5C5C5C;
+  --color-ink-muted: #737373;
+  --color-border-warm: #EAE8E6;
+
+  --font-serif: "Fredoka", "DM Sans", system-ui, sans-serif;
+  --font-display: "Fredoka", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-color: #FAF9F7;
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(234, 214, 255, 0.45) 0%, transparent 32%),
+      radial-gradient(circle at 92% 18%, rgba(194, 216, 182, 0.35) 0%, transparent 28%),
+      radial-gradient(circle at 84% 78%, rgba(228, 192, 249, 0.3) 0%, transparent 30%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-editorial, .font-serif {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  *:focus-visible {
+    outline: 2.5px solid var(--color-pita-purple);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle scrollbars */
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: #D8D4CE;
+  border-radius: 9999px;
+}
+.subtle-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B8B2A9;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial / playful link underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Playful scalloped frame effect inspired by community sticker cards */
+.sticker-card {
+  background: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 10px 28px -8px rgba(141, 103, 177, 0.14), 0 2px 6px rgba(41, 42, 41, 0.04);
+}
+
+.sticker-shadow-lime {
+  box-shadow: 0 6px 0 #95B466, 0 12px 24px -8px rgba(93, 139, 104, 0.25);
+}
+
+.sticker-shadow-purple {
+  box-shadow: 0 6px 0 #6C4B8B, 0 14px 28px -10px rgba(141, 103, 177, 0.3);
+}
+
+.sticker-shadow-sage {
+  box-shadow: 0 5px 0 #42664A, 0 12px 24px -8px rgba(93, 139, 104, 0.25);
+}
+
+.scalloped-ring {
+  background-image: radial-gradient(circle at 50% 50%, #FFFFFF 0 66%, transparent 67%);
+}
+
+/* Soft playful pastel gradient surfaces using strictly Lavender Fields palette */
+.bg-pastel-hero {
+  background: linear-gradient(135deg, #8D67B1 0%, #9E78C1 55%, #7B579E 100%);
+}
+
+.bg-pastel-lavender-panel {
+  background: linear-gradient(180deg, #F3E8FF 0%, #EAD6FF 100%);
+}
+
+.bg-pastel-sage-panel {
+  background: linear-gradient(180deg, #EDF4E9 0%, #DCEBD4 100%);
+}
+
+.bg-pastel-mixed-panel {
+  background: linear-gradient(135deg, #EAD6FF 0%, #FAF9F7 52%, #C2D8B6 100%);
+}
+
+/* Dark Mode support (Lavender Fields — soft lavender-plum surfaces with high contrast, zero harsh white blocks) */
+html.dark body {
+  color: #F6F0FF;
+  background-color: #191423;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(141, 103, 177, 0.25) 0%, transparent 34%),
+    radial-gradient(circle at 92% 18%, rgba(93, 139, 104, 0.18) 0%, transparent 30%),
+    radial-gradient(circle at 84% 78%, rgba(141, 103, 177, 0.16) 0%, transparent 30%);
+}
+
+html.dark .sticker-card {
+  background: #33284A;
+  border-color: #4D3D6B;
+  color: #F6F0FF;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .bg-pastel-lavender-panel {
+  background: linear-gradient(180deg, #3A2C54 0%, #2D2242 100%);
+  border-color: #554278 !important;
+}
+
+html.dark .bg-pastel-sage-panel {
+  background: linear-gradient(180deg, #24352A 0%, #1C2921 100%);
+  border-color: #36503E !important;
+}
+
+html.dark .bg-pastel-mixed-panel {
+  background: linear-gradient(135deg, #382B52 0%, #282138 52%, #223328 100%);
+  border-color: #4E3D6B !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/80 {
+  background-color: #33284A !important;
+  color: #F6F0FF;
+}
+
+html.dark .bg-\[\#FAF9F7\],
+html.dark .bg-\[\#FAF9F7\]\/70,
+html.dark .bg-\[\#FAF7FD\],
+html.dark .bg-\[\#FAF7FD\]\/70,
+html.dark .bg-\[\#F6F0FA\],
+html.dark .bg-\[\#F6F0FA\]\/80,
+html.dark .bg-\[\#F3F1ED\],
+html.dark .bg-\[\#F3E8FF\],
+html.dark .bg-\[\#F3EAFF\],
+html.dark .modal-footer-bar {
+  background-color: #42335E !important;
+  color: #F6F0FF;
+}
+
+/* Fix hover states in dark mode so sidebar & list items highlight in soft lavender, never white */
+html.dark .hover\:bg-\[\#F6F0FA\]:hover,
+html.dark .hover\:bg-\[\#FAF9F7\]:hover,
+html.dark .hover\:bg-\[\#FAF7FD\]:hover,
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-white\/80:hover {
+  background-color: #4D3B6E !important;
+  color: #FFFFFF !important;
+}
+
+html.dark .wa-acc-open {
+  background-color: #544078 !important;
+  border-bottom-color: #6B5396 !important;
+}
+
+html.dark .bg-\[\#EDF4E9\],
+html.dark .bg-\[\#EDF4E9\]\/70,
+html.dark .bg-\[\#EDF4E9\]\/45,
+html.dark .bg-\[\#F1F6EE\],
+html.dark .bg-\[\#E9F2E4\] {
+  background-color: #25382B !important;
+  color: #EDF6EF;
+}
+
+html.dark .bg-\[\#C2D8B6\] {
+  background-color: #2B4232 !important;
+  color: #EDF6EF;
+}
+
+html.dark .bg-rose-50\/75,
+html.dark .bg-rose-50\/90,
+html.dark .bg-rose-50\/45,
+html.dark .bg-rose-50 {
+  background-color: #3D222D !important;
+}
+
+html.dark .bg-\[\#EAD6FF\],
+html.dark .bg-\[\#EAD6FF\]\/80,
+html.dark .bg-\[\#EAD6FF\]\/75,
+html.dark .bg-\[\#EAD6FF\]\/70,
+html.dark .bg-\[\#EAD6FF\]\/65,
+html.dark .bg-\[\#EAD6FF\]\/60,
+html.dark .bg-\[\#EAD6FF\]\/55,
+html.dark .bg-\[\#EAD6FF\]\/45,
+html.dark .bg-\[\#EAD6FF\]\/35 {
+  background-color: #513D73 !important;
+  color: #F6F0FF !important;
+}
+
+/* Soft Lavender Outline Button in Dark Mode */
+html.dark .btn-outline-pita {
+  background-color: #483766 !important;
+  border-color: #7D5BA3 !important;
+  color: #F6F0FF !important;
+}
+html.dark .btn-outline-pita:hover {
+  background-color: #58437C !important;
+}
+
+/* Social Gradient Cards in Dark Mode (Gambar 12: high-contrast soft lavender & sage) */
+html.dark .social-pill-sage {
+  background: linear-gradient(90deg, #2D4535 0%, #23372A 100%) !important;
+  border-color: #466952 !important;
+}
+html.dark .social-pill-lavender {
+  background: linear-gradient(90deg, #56417A 0%, #443363 100%) !important;
+  border-color: #775BA6 !important;
+}
+html.dark .social-pill-purple {
+  background: linear-gradient(90deg, #4B386B 0%, #3A2B54 100%) !important;
+  border-color: #6B5296 !important;
+}
+html.dark .social-pill-title {
+  color: #FFFFFF !important;
+}
+html.dark .social-pill-sub {
+  color: #E2D5F5 !important;
+}
+html.dark .social-pill-icon,
+html.dark .social-pill-arrow {
+  background-color: #EAD6FF !important;
+  color: #2E1F3D !important;
+}
+
+/* Hero secondary button & dark text badges (Gambar 11: always crisp black text!) */
+html.dark .hero-secondary-btn {
+  background-color: #EAD6FF !important;
+  box-shadow: 0 4px 0 #745097 !important;
+}
+html.dark .hero-secondary-btn:hover {
+  background-color: #E4C0F9 !important;
+}
+.force-dark-text {
+  color: #1A1A1A !important;
+}
+
+/* Active nav pills & solid purple badges always keep crisp white text */
+html.dark .bg-\[\#8D67B1\],
+html.dark .bg-\[\#745097\] {
+  color: #FFFFFF !important;
+}
+
+/* Soft Lime chips inside dark mode keep dark text */
+html.dark .bg-\[\#B7D38A\],
+html.dark .bg-\[\#B7D38A\]\/70,
+html.dark .bg-\[\#B7D38A\]\/80,
+html.dark .bg-\[\#B7D38A\]\/65 {
+  color: #1A1A1A !important;
+}
+
+html.dark .text-rose-700,
+html.dark .text-rose-800,
+html.dark .text-rose-900 {
+  color: #FDA4AF !important;
+}
+
+html.dark .border-\[\#C2D8B6\] {
+  border-color: #3B5944 !important;
+}
+
+html.dark .text-\[\#292A29\],
+html.dark .text-\[\#233221\],
+html.dark .text-\[\#28422E\],
+html.dark .text-\[\#4C3563\],
+html.dark .text-\[\#5B3D78\],
+html.dark .text-\[\#6F4D91\],
+html.dark .text-\[\#355A3E\] {
+  color: #F6F0FF !important;
+}
+
+html.dark .text-\[\#5C5C5C\],
+html.dark .text-\[\#525252\],
+html.dark .text-\[\#3F4D40\],
+html.dark .text-\[\#524361\],
+html.dark .text-\[\#4B3F56\],
+html.dark .text-\[\#3E3E3E\],
+html.dark .text-\[\#737373\],
+html.dark .text-\[\#6E5C7C\],
+html.dark .text-\[\#546353\],
+html.dark .text-\[\#8A8A8A\] {
+  color: #D9CCF0 !important;
+}
+
+html.dark .border-\[\#EAE8E6\],
+html.dark .border-\[\#EFEAF5\],
+html.dark .border-\[\#EFECE7\],
+html.dark .border-\[\#E4D5F0\],
+html.dark .border-\[\#E9DCF2\],
+html.dark .border-\[\#E1D0EE\],
+html.dark .border-white {
+  border-color: #513F70 !important;
+}
+
+/* Always keep forced black text unbeatable in both light & dark modes */
+.force-dark-text,
+html.dark .force-dark-text,
+a.force-dark-text,
+html.dark a.force-dark-text {
+  color: #1A1A1A !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #241C33 !important;
+  border-color: #5A467D !important;
+  color: #F6F0FF !important;
+}
+
+/* Eye-catching warm animations for Kebutuhan Mendesak & playful sparkles */
+@keyframes urgent-beacon {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+    box-shadow: 0 0 0 0 rgba(141, 103, 177, 0.45);
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+    box-shadow: 0 0 0 9px rgba(141, 103, 177, 0);
+  }
+}
+
+@keyframes urgent-rose-beacon {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.42);
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 1;
+    box-shadow: 0 0 0 8px rgba(225, 29, 72, 0);
+  }
+}
+
+@keyframes need-float-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes soft-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.22) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes wave-hand {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(14deg); }
+  40% { transform: rotate(-8deg); }
+  60% { transform: rotate(14deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+.animate-urgent-beacon {
+  animation: urgent-rose-beacon 1.9s ease-in-out infinite;
+}
+
+.animate-need-enter {
+  animation: need-float-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gentle-bob {
+  animation: gentle-bob 4.2s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-wave-hand {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave-hand 2.2s ease-in-out infinite;
+}
+
+.urgent-bar-shimmer {
+  background: linear-gradient(90deg, #8D67B1 0%, #E4C0F9 35%, #B7D38A 70%, #8D67B1 100%);
+  background-size: 200% 100%;
+  animation: soft-shimmer 3.6s linear infinite;
+}
+
+.priority-bar-shimmer {
+  background: linear-gradient(90deg, #5D8B68 0%, #B7D38A 50%, #C2D8B6 80%, #5D8B68 100%);
+  background-size: 200% 100%;
+  animation: soft-shimmer 4.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-urgent-beacon,
+  .animate-need-enter,
+  .animate-gentle-bob,
+  .animate-twinkle,
+  .animate-wave-hand,
+  .urgent-bar-shimmer,
+  .priority-bar-shimmer {
+    animation: none !important;
+  }
+}
