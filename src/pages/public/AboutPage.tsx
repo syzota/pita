@@ -216,9 +216,11 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <Link to="/program-fasilitas" className={btnOutlineClass}>
-                Program & Fasilitas
-              </Link>
+              {settings.homepage.showPrograms && (
+                <Link to="/program-fasilitas" className={btnOutlineClass}>
+                  Program & Fasilitas
+                </Link>
+              )}
               <Link to="/ajukan-singgah" className={btnPrimaryClass}>
                 Ajukan Singgah
                 <ArrowRight className="w-4 h-4" />

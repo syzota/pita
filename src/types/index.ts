@@ -227,8 +227,12 @@ export interface DonationTransaction {
   amount: number;
   /** Strictly private — never exposed on public transparency page */
   donorName?: string;
-  /** Optional proof note or filename (private in admin) */
+  /** Optional text note (private in admin) */
   proofNote?: string;
+  /** Optional receipt/nota photo data URL or image link (private in admin) */
+  proofImage?: string;
+  /** Optional original filename of the uploaded receipt photo */
+  proofFileName?: string;
   approvedForPublic: boolean;
   createdAt: string;
 }

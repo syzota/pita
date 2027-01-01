@@ -700,10 +700,6 @@ export const HomePage: React.FC = () => {
                     label="Ruang Hangat!"
                     className="force-dark-text absolute -bottom-2.5 -right-2 sm:right-2 px-3.5 py-1.5 text-[11px]"
                   />
-                  <div className="hidden sm:flex items-center gap-1.5 absolute -top-3 -left-3 px-3 py-1.5 rounded-full bg-white border-2 border-[#C2D8B6] shadow-md -rotate-6">
-                    <span className="w-2 h-2 rounded-full bg-[#5D8B68]" />
-                    <span className="force-dark-text text-[11px] font-bold">Selalu Menyambut</span>
-                  </div>
                 </div>
               </div>
             </div>

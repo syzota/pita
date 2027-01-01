@@ -1,11 +1,12 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { DataProvider } from './context/DataContext';
+import { DataProvider, useData } from './context/DataContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { PublicLayout } from './components/layout/PublicLayout';
 import { AdminLayout } from './components/layout/AdminLayout';
+import { HomepageSettings } from './types';
 
 // Public Pages
 import { HomePage } from './pages/public/HomePage';
@@ -37,6 +38,20 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <>{children}</>;
 };
 
+const RequirePublicSection: React.FC<{
+  visibilityKey: keyof Pick<
+    HomepageSettings,
+    'showPrograms' | 'showNews' | 'showStories' | 'showDonationPreview'
+  >;
+  children: React.ReactNode;
+}> = ({ visibilityKey, children }) => {
+  const { db } = useData();
+  if (!db.settings.homepage[visibilityKey]) {
+    return <Navigate to="/" replace />;
+  }
+  return <>{children}</>;
+};
+
 export default function App() {
   return (
     <ThemeProvider>
@@ -49,12 +64,54 @@ export default function App() {
                 <Route element={<PublicLayout />}>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/tentang-kami" element={<AboutPage />} />
-                  <Route path="/program-fasilitas" element={<ProgramsPage />} />
-                  <Route path="/berita" element={<NewsListPage />} />
-                  <Route path="/berita/:slug" element={<NewsDetailPage />} />
-                  <Route path="/kisah-survivor" element={<StoriesListPage />} />
-                  <Route path="/kisah-survivor/:slug" element={<StoryDetailPage />} />
-                  <Route path="/transparansi-donasi" element={<DonationTransparencyPage />} />
+                  <Route
+                    path="/program-fasilitas"
+                    element={
+                      <RequirePublicSection visibilityKey="showPrograms">
+                        <ProgramsPage />
+                      </RequirePublicSection>
+                    }
+                  />
+                  <Route
+                    path="/berita"
+                    element={
+                      <RequirePublicSection visibilityKey="showNews">
+                        <NewsListPage />
+                      </RequirePublicSection>
+                    }
+                  />
+                  <Route
+                    path="/berita/:slug"
+                    element={
+                      <RequirePublicSection visibilityKey="showNews">
+                        <NewsDetailPage />
+                      </RequirePublicSection>
+                    }
+                  />
+                  <Route
+                    path="/kisah-survivor"
+                    element={
+                      <RequirePublicSection visibilityKey="showStories">
+                        <StoriesListPage />
+                      </RequirePublicSection>
+                    }
+                  />
+                  <Route
+                    path="/kisah-survivor/:slug"
+                    element={
+                      <RequirePublicSection visibilityKey="showStories">
+                        <StoryDetailPage />
+                      </RequirePublicSection>
+                    }
+                  />
+                  <Route
+                    path="/transparansi-donasi"
+                    element={
+                      <RequirePublicSection visibilityKey="showDonationPreview">
+                        <DonationTransparencyPage />
+                      </RequirePublicSection>
+                    }
+                  />
                   <Route path="/ajukan-singgah" element={<StayApplicationPage />} />
                 </Route>
 

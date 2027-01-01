@@ -10,6 +10,9 @@ import {
   EyeOff,
   RotateCcw,
   Upload,
+  LayoutTemplate,
+  Building2,
+  ChevronRight,
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
@@ -189,23 +192,80 @@ export const ContentCmsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="sticker-card rounded-[24px] p-2 inline-flex flex-wrap gap-1.5">
-        {[
-          { id: 'homepage', label: 'Hero & Tata Letak Beranda' },
-          { id: 'org', label: 'Profil, Program, Fasilitas & Syarat' },
-          { id: 'featured', label: 'Sorotan Beranda (Pin)' },
-        ].map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id as 'homepage' | 'org' | 'featured')}
-            className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-              tab === t.id ? 'bg-[#8D67B1] text-white' : 'text-[#525252] hover:bg-[#FAF7FD]'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div className="sticker-card rounded-[26px] p-3.5 sm:p-4 space-y-2.5">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[#737373] px-1">
+          Pilih Menu Manajemen Konten
+        </p>
+        <div role="tablist" aria-label="Menu Manajemen Konten" className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          {(
+            [
+              {
+                id: 'homepage',
+                label: 'Hero & Tata Letak Beranda',
+                desc: 'Headline, foto hero & urutan seksi',
+                icon: LayoutTemplate,
+              },
+              {
+                id: 'org',
+                label: 'Profil, Program & Fasilitas',
+                desc: 'Visi, misi, pendiri, layanan & syarat',
+                icon: Building2,
+              },
+              {
+                id: 'featured',
+                label: 'Sorotan Beranda (Pin)',
+                desc: 'Sematkan berita, kisah & kebutuhan',
+                icon: Star,
+              },
+            ] as const
+          ).map((t) => {
+            const Icon = t.icon;
+            const active = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(t.id)}
+                className={`rounded-2xl px-3.5 py-3 border-2 text-left flex items-center justify-between gap-2.5 transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#8D67B1] border-[#8D67B1] text-white shadow-[0_3px_0_#6C4B8B]'
+                    : 'btn-outline-pita bg-[#FAF7FD] border-[#E4D5F0] hover:border-[#8D67B1] hover:bg-[#F6F0FA] text-[#292A29]'
+                }`}
+              >
+                <span className="flex items-center gap-3 min-w-0">
+                  <span
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                      active ? 'bg-white/20 text-white' : 'bg-[#EAD6FF] text-[#6F4D91]'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs sm:text-[13px] font-bold leading-snug">
+                      {t.label}
+                    </span>
+                    <span
+                      className={`block text-[11px] leading-snug mt-0.5 ${
+                        active ? 'text-white/85' : 'text-[#737373]'
+                      }`}
+                    >
+                      {t.desc}
+                    </span>
+                  </span>
+                </span>
+                {active ? (
+                  <span className="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold text-white shrink-0">
+                    Aktif
+                  </span>
+                ) : (
+                  <ChevronRight className="w-4 h-4 text-[#8D67B1] shrink-0" />
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Homepage Tab (With File Upload + Link for every image!) */}
@@ -326,7 +386,7 @@ export const ContentCmsPage: React.FC = () => {
               <div>
                 <h2 className="font-display text-2xl text-[#292A29]">Urutan & Tampilan Bagian</h2>
                 <p className="text-xs text-[#737373] mt-0.5">
-                  Atur urutan seksi atau sembunyikan sementara bagian di halaman Beranda.
+                  Atur urutan atau sembunyikan bagian. Bagian yang disembunyikan juga otomatis hilang dari menu navigasi, sidebar, dan halaman publik.
                 </p>
               </div>
               {isOrderDirty && (

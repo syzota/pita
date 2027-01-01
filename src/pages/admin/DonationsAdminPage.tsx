@@ -9,6 +9,9 @@ import {
   Wallet,
   Lock,
   Eye,
+  Upload,
+  Image as ImageIcon,
+  X,
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
@@ -54,6 +57,8 @@ export const DonationsAdminPage: React.FC = () => {
     amount: 0,
     donorName: '',
     proofNote: '',
+    proofImage: '',
+    proofFileName: '',
     approvedForPublic: true,
     createdAt: '',
   });
@@ -100,6 +105,8 @@ export const DonationsAdminPage: React.FC = () => {
       amount: 0,
       donorName: '',
       proofNote: '',
+      proofImage: '',
+      proofFileName: '',
       approvedForPublic: true,
       createdAt: new Date().toISOString(),
     });
@@ -107,8 +114,41 @@ export const DonationsAdminPage: React.FC = () => {
   };
 
   const openEdit = (tx: DonationTransaction) => {
-    setForm({ ...tx });
+    setForm({
+      ...tx,
+      proofNote: tx.proofNote || '',
+      proofImage: tx.proofImage || '',
+      proofFileName: tx.proofFileName || '',
+    });
     setFormOpen(true);
+  };
+
+  const handleProofImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Format referensi bukti harus berupa foto/gambar (JPG, PNG, WEBP)', 'error');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      showToast('Ukuran foto nota maksimal 2 MB', 'error');
+      e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setForm((prev) => ({
+          ...prev,
+          proofImage: reader.result as string,
+          proofFileName: file.name,
+        }));
+        showToast('Foto nota berhasil dilampirkan', 'success');
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
   };
 
   const handleSave = (e: React.FormEvent) => {
@@ -395,8 +435,26 @@ export const DonationsAdminPage: React.FC = () => {
 
             {detailTarget.proofNote && (
               <div>
-                <p className="text-xs text-[#737373]">Catatan / Referensi Bukti</p>
-                <p className="text-xs text-[#292A29] mt-0.5">{detailTarget.proofNote}</p>
+                <p className="text-xs text-[#737373]">Catatan Tambahan (Privat Admin)</p>
+                <p className="text-sm text-[#292A29] mt-0.5 whitespace-pre-line">
+                  {detailTarget.proofNote}
+                </p>
+              </div>
+            )}
+
+            {detailTarget.proofImage && (
+              <div className="space-y-1.5">
+                <p className="text-xs text-[#737373]">
+                  Referensi Bukti — Foto Nota (Privat Admin)
+                  {detailTarget.proofFileName ? ` • ${detailTarget.proofFileName}` : ''}
+                </p>
+                <div className="rounded-2xl border border-[#EFEAF5] bg-[#FAF7FD] p-2.5 overflow-hidden">
+                  <img
+                    src={detailTarget.proofImage}
+                    alt={detailTarget.proofFileName || 'Foto Nota Bukti Transaksi'}
+                    className="max-h-64 w-auto mx-auto rounded-xl object-contain"
+                  />
+                </div>
               </div>
             )}
           </div>
@@ -502,13 +560,83 @@ export const DonationsAdminPage: React.FC = () => {
           )}
 
           <div>
-            <FieldLabel>Catatan / Referensi Bukti (Opsional, Privat)</FieldLabel>
-            <input
+            <FieldLabel>Catatan (Opsional, Privat)</FieldLabel>
+            <textarea
+              rows={2}
               className={inputClass}
               value={form.proofNote || ''}
               onChange={(e) => setForm({ ...form, proofNote: e.target.value })}
-              placeholder="Contoh: nota-belanja-007.jpg"
+              placeholder="Tulis catatan tambahan transaksi jika diperlukan (opsional)..."
             />
+          </div>
+
+          <div className="space-y-2">
+            <FieldLabel>Referensi Bukti — Foto Nota (Opsional, Privat)</FieldLabel>
+            {form.proofImage ? (
+              <div className="rounded-2xl border-2 border-[#EAD6FF] bg-[#FAF7FD] p-3.5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#5B3D78] truncate">
+                    <ImageIcon className="w-4 h-4 shrink-0 text-[#8D67B1]" />
+                    <span className="truncate">{form.proofFileName || 'Foto nota terlampir'}</span>
+                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <label className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-[#EAD6FF] text-xs font-bold text-[#5B3D78] hover:bg-[#EAD6FF] cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" />
+                      Ganti Foto
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleProofImageUpload}
+                        className="sr-only"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm((prev) => ({ ...prev, proofImage: '', proofFileName: '' }))
+                      }
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white border border-[#EFEAF5] p-2">
+                  <img
+                    src={form.proofImage}
+                    alt={form.proofFileName || 'Pratinjau foto nota'}
+                    className="max-h-44 w-auto mx-auto rounded-lg object-contain"
+                  />
+                </div>
+              </div>
+            ) : (
+              <label className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-[#D7C2EC] bg-[#FAF7FD] hover:bg-[#F6F0FA] hover:border-[#8D67B1] px-4 py-3.5 cursor-pointer transition-colors">
+                <div className="flex items-center gap-3 text-left">
+                  <span className="w-10 h-10 rounded-xl bg-[#EAD6FF] text-[#6F4D91] flex items-center justify-center shrink-0">
+                    <ImageIcon className="w-5 h-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs sm:text-sm font-bold text-[#292A29]">
+                      Unggah Foto Nota / Bukti Transaksi
+                    </p>
+                    <p className="text-[11px] text-[#737373]">
+                      Opsional • Format JPG, PNG, atau WEBP (maks. 2 MB)
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#EAD6FF] text-xs font-bold text-[#5B3D78] shrink-0">
+                  <Upload className="w-3.5 h-3.5" />
+                  Pilih Foto
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleProofImageUpload}
+                  className="sr-only"
+                />
+              </label>
+            )}
           </div>
 
           <label className="flex items-center gap-2.5 text-sm text-[#292A29] cursor-pointer pt-1">
